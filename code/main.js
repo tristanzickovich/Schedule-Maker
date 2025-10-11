@@ -1,4 +1,3 @@
-<!--
 function timeInfo(stime1, stime2, s1, etime1, etime2, s2){
    this.stime1 = stime1;
    this.stime2 = stime2;
@@ -28,22 +27,26 @@ function addRow(tableID){
    newcell = row.insertCell(5);
    newcell.innerHTML = '<input type="checkbox" name="fri">';
    newcell = row.insertCell(6);
-   newcell.innerHTML = '<input type="text" name="name" placeholder="English">';
+   newcell.innerHTML = '<input type="checkbox" name="sat">';
    newcell = row.insertCell(7);
+   newcell.innerHTML = '<input type="checkbox" name="sun">';
+   newcell = row.insertCell(8);
+   newcell.innerHTML = '<input type="text" name="name" placeholder="English">';
+   newcell = row.insertCell(9);
    newcell.innerHTML =
       '<input type="text" class="timebox" name="start" maxlength="2" placeholder="12"><b>:</b><input \
       type="text" class="timebox" name="start" maxlength="2" placeholder="40">';
-   newcell = row.insertCell(8);
-   newcell.innerHTML = '<input type="radio" name="' + namedata1 + '" value="am">';
-   newcell = row.insertCell(9);
-   newcell.innerHTML = '<input type="radio" name="' + namedata1 + '" value="pm" checked>';
    newcell = row.insertCell(10);
+   newcell.innerHTML = '<input type="radio" name="' + namedata1 + '" value="am">';
+   newcell = row.insertCell(11);
+   newcell.innerHTML = '<input type="radio" name="' + namedata1 + '" value="pm" checked>';
+   newcell = row.insertCell(12);
    newcell.innerHTML =
       '<input type="text" class="timebox" name="end" maxlength="2" placeholder="2"><b>:</b><input \
       type="text" class="timebox" name="end" maxlength="2" placeholder="00">';
-   newcell = row.insertCell(11);
+   newcell = row.insertCell(13);
    newcell.innerHTML = '<input type="radio" name="' + namedata + '" value="am">';
-   newcell = row.insertCell(12);
+   newcell = row.insertCell(14);
    newcell.innerHTML = '<input type="radio" name="' + namedata + '" value="pm" checked>';
 }
 
@@ -84,20 +87,22 @@ function fetchData(curTable, newTable){
       var wedbox=row.cells[3].childNodes[0];
       var thursbox=row.cells[4].childNodes[0];
       var fribox=row.cells[5].childNodes[0];
-      var nameClass= row.cells[6].childNodes[0].value;
+      var saturbox=row.cells[6].childNodes[0];
+      var sunbox=row.cells[7].childNodes[0];
+      var nameClass= row.cells[8].childNodes[0].value;
       if(!nameClass) nameClass = "unspecified";
-      var timeStart=row.cells[7].childNodes[0].value;
+      var timeStart=row.cells[9].childNodes[0].value;
       if(!timeStart) timeStart = "?";
       else timeStart += ":";
-      var timeStart2=row.cells[7].childNodes[2].value;
-      var amboxS=row.cells[8].childNodes[0];
-      var pmboxS=row.cells[9].childNodes[0];
-      var timeEnd=row.cells[10].childNodes[0].value;
+      var timeStart2=row.cells[9].childNodes[2].value;
+      var amboxS=row.cells[10].childNodes[0];
+      var pmboxS=row.cells[11].childNodes[0];
+      var timeEnd=row.cells[12].childNodes[0].value;
       if(!timeEnd) timeEnd = "?";
       else timeEnd += ":";
-      var timeEnd2=row.cells[10].childNodes[2].value;
-      var amboxE=row.cells[11].childNodes[0];
-      var pmboxE=row.cells[12].childNodes[0];
+      var timeEnd2=row.cells[12].childNodes[2].value;
+      var amboxE=row.cells[13].childNodes[0];
+      var pmboxE=row.cells[14].childNodes[0];
       var ampm_s, ampm_e;
       var nrow = ntable.rows[1];
       if(null!=amboxS && true==amboxS.checked){
@@ -145,6 +150,14 @@ function fetchData(curTable, newTable){
       }
       if(null!=fribox && true==fribox.checked){
          nrow.cells[5].innerHTML += outputFormat;
+         passed = true;
+      }
+      if(null!=saturbox && true==saturbox.checked){
+         nrow.cells[6].innerHTML += outputFormat;
+         passed = true;
+      }
+      if(null!=sunbox && true==sunbox.checked){
+         nrow.cells[7].innerHTML += outputFormat;
          passed = true;
       }
       // if(!passed)
@@ -220,9 +233,9 @@ function orderClasses(tableID){
           }
       }
       //if(timearr){
-         for(var j = 0; j < nameindex.length; ++j){
-            alert(nameindex[j]);
-         }
+         //for(var j = 0; j < nameindex.length; ++j){
+            //alert(nameindex[j]);
+         //}
       //}
    }
 }
