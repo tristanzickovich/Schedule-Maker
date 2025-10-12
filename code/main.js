@@ -34,16 +34,16 @@ function addRow(tableID){
    newcell.innerHTML = '<input type="text" name="name" placeholder="English">';
    newcell = row.insertCell(9);
    newcell.innerHTML =
-      '<input type="text" class="timebox" name="start" maxlength="2" placeholder="12"><b>:</b><input \
-      type="text" class="timebox" name="start" maxlength="2" placeholder="40">';
+      '<input type="text" class="timebox" name="start" maxlength="2" placeholder="00" style="width:40px"><b>:</b><input \
+      type="text" class="timebox" name="start" maxlength="2" placeholder="00" style="width:40px">';
    newcell = row.insertCell(10);
    newcell.innerHTML = '<input type="radio" name="' + namedata1 + '" value="am">';
    newcell = row.insertCell(11);
    newcell.innerHTML = '<input type="radio" name="' + namedata1 + '" value="pm" checked>';
    newcell = row.insertCell(12);
    newcell.innerHTML =
-      '<input type="text" class="timebox" name="end" maxlength="2" placeholder="2"><b>:</b><input \
-      type="text" class="timebox" name="end" maxlength="2" placeholder="00">';
+      '<input type="text" class="timebox" name="end" maxlength="2" placeholder="00" style="width:40px"><b>:</b><input \
+      type="text" class="timebox" name="end" maxlength="2" placeholder="00" style="width:40px">';
    newcell = row.insertCell(13);
    newcell.innerHTML = '<input type="radio" name="' + namedata + '" value="am">';
    newcell = row.insertCell(14);
@@ -119,9 +119,9 @@ function fetchData(curTable, newTable){
       }
 
       var outputFormat =
-         "<td><b>" + nameClass + "</b></td><br><td><mark><i>" + timeStart
+         "<td><b>" + nameClass + "</b></td><br><td><i>" + timeStart
          + timeStart2 + " " + ampm_s + " - " + timeEnd + timeEnd2 + " "
-         + ampm_e + "</i></mark></td><br><br>";
+         + ampm_e + "</i></td><br><br>";
 
       if(null!=chkbox&&true==chkbox.checked){
          deleteRow(curTable);

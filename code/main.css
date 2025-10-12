@@ -66,3 +66,7 @@ mark {
     background-color: #FDFF55;
     color: black;
 }
+
+#addhere td {
+   width: 40px;
+}

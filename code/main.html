@@ -3,14 +3,16 @@
 <head>
    <link type="text/css" rel="stylesheet" href="main.css">
    <title> Schedule Maker </title>
-   <script src="main.js"></script>
+   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+   
 </head>
 <body>
    <div class="container">
       <header>Schedule Maker</header>
-
-      <input type="button" value="Add Class" onclick="addRow('inputTable')">
-      <input type="button" value="Delete Class" onclick="deleteRow('inputTable')">
+      <div class="my-2">
+         <input type="button" class="btn btn-primary" value="Add Class" onclick="addRow('inputTable')">
+         <input type="button" class="btn btn-danger" value="Delete Class" onclick="deleteRow('inputTable')">
+      </div>
       <table class="dataTable" id="inputTable">
          <tbody>
             <tr class="guide">
@@ -33,11 +35,11 @@
       </tbody>
       </table>
 
-      <input type="button" value="Make!" onclick="fetchData('inputTable','scheduleTable');unhide('schedule');orderClasses('scheduleTable')">
+      <input type="button" value="Make!" class="btn btn-primary my-2" onclick="fetchData('inputTable','scheduleTable');unhide('schedule');orderClasses('scheduleTable')">
    </div>
    <div class="hidden" id="schedule">
          <table class="dataTable" id="scheduleTable">
-         <tbody>
+         <thead>
             <tr class="guide">
                <th> </th>
                <th>MONDAY</th>
@@ -48,9 +50,10 @@
                <th>SATURDAY</th>
                <th>SUNDAY</th>
             </tr>
-
+         </thead>
+         <tbody>
             <tr id="addhere">
-               <th>class/time</th>
+               <th>Task/Time</th>
                <td> </td>
                <td> </td>
                <td> </td>
@@ -62,9 +65,10 @@
          </tbody>
          </table>
    </div>
+   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+   <script src="main.js"></script>
+   <script>addRow('inputTable')</script>
+   <script>addRow('inputTable')</script>
+   <script>addRow('inputTable')</script>
 </body>
-<script>addRow('inputTable')</script>
-<script>addRow('inputTable')</script>
-<script>addRow('inputTable')</script>
-
 </html>
