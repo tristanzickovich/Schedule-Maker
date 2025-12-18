@@ -50,6 +50,7 @@ input{
    border: 5px solid black;
    margin: 0 auto;
    background-color: #969696;
+   width: 1200px;
 }
 
 #scheduleTable td{
@@ -65,4 +66,8 @@ input{
 mark {
     background-color: #FDFF55;
     color: black;
+}
+
+#addhere td {
+   width: 40px;
 }
